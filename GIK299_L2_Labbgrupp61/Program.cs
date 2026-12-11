@@ -4,6 +4,10 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        // Skapar objektet och fyller maj-arrayen via konstruktorn
+        TemperaturData data = new TemperaturData();
+
+        // Skriver ut alla 31 dagarna från TemperaturData.cs
+        data.VisaAllaDagar();  
     }
 }
