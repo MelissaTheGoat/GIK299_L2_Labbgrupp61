@@ -13,7 +13,7 @@ public class TemperaturStatistik
         {
             summa += temp;
         }
-        double medel = (double)summa / temperaturer.Length;
+        double medel = (double)summa / temperaturer.Length; //använder double för int delat med int tappar decimaler
         Console.WriteLine($"Medeltemperatur i maj: {medel:F1}C");
         }
         public void VisaLagstaTemperatur()
@@ -23,7 +23,7 @@ public class TemperaturStatistik
         }
         public void VisaMedian()
         {
-            int[] sorterade = (int[])temperaturer.Clone();
+            int[] sorterade = (int[])temperaturer.Clone(); //använder Clone för att inte ändra original arrayen
             Array.Sort(sorterade);
 
             int mitten = sorterade.Length /2;
@@ -77,7 +77,7 @@ public class TemperaturStatistik
             Console.WriteLine($"Vanligast förekommande temperatur i maj (förekommer {flest} gången): ");
             int lagsta = HittaLagsta();
             int hogsta = HittaHogsta();
-            for (int temp = lagsta; temp <= hogsta; temp++)
+            for (int temp = lagsta; temp <= hogsta; temp++) //skriver ut de vanligaste temperaturerna
             {
                 if(RaknaForekomster(temp) == flest)
                 {
@@ -85,7 +85,7 @@ public class TemperaturStatistik
                 }
             }
         }
-        private int HittaHogsta()
+        private int HittaHogsta() //går igenom alla dagar i maj för att hitta den högsta temperaturen
         {
             int hogsta = temperaturer[0];
             foreach (int temp in temperaturer)
@@ -97,7 +97,7 @@ public class TemperaturStatistik
             }
             return hogsta;
         }
-        private int HittaLagsta()
+        private int HittaLagsta() //går igenom alla dagar i maj för att hitta den lägsta temperaturen
         {
             int lagsta = temperaturer [0];
             foreach (int temp in temperaturer)
@@ -121,7 +121,7 @@ public class TemperaturStatistik
             }
             return antal;
         }
-        private string HittaDagar(int temperatur)
+        private string HittaDagar(int temperatur) // ger en sträng med dagarna som har den angivna temperaturen
         {
             string dagar = "";
             for(int i = 0; i < temperaturer.Length; i++)
@@ -130,7 +130,7 @@ public class TemperaturStatistik
                 {
                     if (dagar != "")
                     {
-                        dagar += ", ";
+                        dagar += ", "; // om det finns flera dagar så läggs till en kommatecken för bättre läsbarhet
                     }
                     dagar += $"dag {i + 1}";
                 }
