@@ -27,6 +27,9 @@ class Program
 
         Console.WriteLine("\n--- Median ---");
         stat.VisaMedian();
+
+        Console.WriteLine("\n--- Högsta temperatur ---");
+        stat.VisaHogstaTemperatur();
         
         Console.WriteLine("\n--- Lägsta temperatur ---");
         stat.VisaLagstaTemperatur();
