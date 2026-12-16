@@ -74,7 +74,7 @@ public class TemperaturStatistik
                 Console.WriteLine("Ingen temperatur förekommer mer än en gång i maj.");
                 return;
             }
-            Console.WriteLine($"Vanligast förekommande temperatur i maj (förekommer {flest} gången): ");
+            Console.WriteLine($"Vanligast förekommande temperatur i maj (förekommer {flest} gånger): ");
             int lagsta = HittaLagsta();
             int hogsta = HittaHogsta();
             for (int temp = lagsta; temp <= hogsta; temp++) //skriver ut de vanligaste temperaturerna
